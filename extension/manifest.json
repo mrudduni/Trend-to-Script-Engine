@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Trend-to-Script Engine",
+  "version": "1.0.0",
+  "description": "Generate trend-backed content ideas and scripts by niche.",
+  "action": {
+    "default_title": "Trend Engine",
+    "default_popup": "popup.html"
+  },
+  "permissions": [],
+  "host_permissions": [
+    "http://localhost:8000/*"
+  ]
+}

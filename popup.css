@@ -1,0 +1,379 @@
+:root {
+  --bg: #0a0a0b;
+  --surface: #121317;
+  --surface2: #171922;
+  --border: #252732;
+  --text: #f2f3f6;
+  --muted: #8e93a8;
+  --accent: #c8f060;
+  --accent2: #7af0c0;
+  --danger: #ff7b8b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 430px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.2;
+  background-image: radial-gradient(circle at 20% 20%, #1b1f2a 0, transparent 45%),
+    radial-gradient(circle at 80% 10%, #2a1b22 0, transparent 45%);
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  padding: 12px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+
+.logo {
+  font-family: "Consolas", monospace;
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 4px 0;
+  font-size: 19px;
+  font-family: "Consolas", monospace;
+}
+
+.header-sub {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.live-pill {
+  align-self: start;
+  border: 1px solid #34401a;
+  background: #1a220d;
+  color: var(--accent);
+  border-radius: 4px;
+  font-size: 10px;
+  font-family: "Consolas", monospace;
+  padding: 5px 7px;
+}
+
+.config-panel,
+.progress-block,
+.results-section,
+.placeholder,
+.error-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.config-panel {
+  margin-bottom: 10px;
+}
+
+.field-label {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: "Consolas", monospace;
+}
+
+.tag-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #0d0f15;
+  margin-bottom: 10px;
+}
+
+.tag {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  border: 1px solid #2e3a1a;
+  background: #1a220d;
+  color: var(--accent);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-family: "Consolas", monospace;
+}
+
+.tag-remove {
+  cursor: pointer;
+  color: #b4bc99;
+}
+
+.tag-input,
+select {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: #0d0f15;
+  color: var(--text);
+  border-radius: 6px;
+  padding: 8px;
+}
+
+.tag-input {
+  border: none;
+  min-width: 120px;
+  padding: 4px;
+  outline: none;
+  font-family: "Consolas", monospace;
+}
+
+.config-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.run-btn {
+  width: 100%;
+  margin-top: 10px;
+  border: none;
+  border-radius: 6px;
+  padding: 11px;
+  cursor: pointer;
+  font-family: "Consolas", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  background: var(--accent);
+  color: #0b0e08;
+}
+
+.run-btn:disabled {
+  background: #2a2f20;
+  color: #818965;
+  cursor: not-allowed;
+}
+
+.progress-block {
+  display: none;
+  margin-bottom: 10px;
+}
+
+.progress-block.visible {
+  display: block;
+}
+
+.steps {
+  display: grid;
+  gap: 6px;
+}
+
+.step {
+  color: var(--muted);
+  display: flex;
+  gap: 8px;
+  font-family: "Consolas", monospace;
+  font-size: 11px;
+}
+
+.step.active {
+  color: var(--text);
+}
+
+.step.done {
+  color: var(--accent);
+}
+
+.dot {
+  width: 14px;
+  text-align: center;
+}
+
+.progress-rail {
+  margin-top: 10px;
+  height: 3px;
+  border-radius: 3px;
+  background: #1a1e2a;
+}
+
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+.error-block {
+  display: none;
+  margin-bottom: 10px;
+  border-color: #4a1f26;
+  background: #291218;
+  color: var(--danger);
+  font-family: "Consolas", monospace;
+}
+
+.error-block.visible {
+  display: block;
+}
+
+.placeholder {
+  color: var(--muted);
+  text-align: center;
+}
+
+.placeholder-mark {
+  font-family: "Consolas", monospace;
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+.results-section {
+  display: none;
+}
+
+.results-section.visible {
+  display: block;
+}
+
+.meta-row {
+  margin-bottom: 8px;
+}
+
+.meta-text {
+  font-family: "Consolas", monospace;
+  font-size: 11px;
+  color: #c6cbe0;
+}
+
+.stats-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.stat-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  font-family: "Consolas", monospace;
+}
+
+.stat-label {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.action-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.mini-btn {
+  border: 1px solid var(--border);
+  background: #0d0f15;
+  color: #b5bad1;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.mini-btn:hover {
+  border-color: #3d4827;
+  color: var(--accent);
+}
+
+.output {
+  max-height: 420px;
+  overflow: auto;
+}
+
+.niche-block {
+  margin-bottom: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+.niche-title {
+  margin: 0 0 8px;
+  font-family: "Consolas", monospace;
+  color: var(--accent2);
+}
+
+.subhead {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 6px 0;
+}
+
+.trend-card,
+.script-card {
+  border: 1px solid var(--border);
+  background: #0f121a;
+  border-radius: 6px;
+  padding: 8px;
+  margin-bottom: 8px;
+}
+
+.script-head {
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #e7ecff;
+}
+
+.script-card div {
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.visual-list {
+  margin: 4px 0 8px 18px;
+  padding: 0;
+}
+
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  background: #0a0d14;
+  color: #d8def7;
+  font-size: 12px;
+}
+
+a {
+  color: #9dc4ff;
+}

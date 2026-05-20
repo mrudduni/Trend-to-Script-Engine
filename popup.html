@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trend Engine</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="noise"></div>
+
+  <main class="app">
+    <header class="header">
+      <div>
+        <div class="logo">Trend Ops</div>
+        <h1>Trend Research Agent</h1>
+        <div class="header-sub">Instagram reel trend to script engine</div>
+      </div>
+      <div class="live-pill">LIVE</div>
+    </header>
+
+    <section class="config-panel">
+      <div class="field-label">Niches (press Enter)</div>
+      <div class="tag-box" id="tagBox">
+        <input id="tagInput" class="tag-input" placeholder="Add niche, e.g. productivity" />
+      </div>
+
+      <div class="config-grid">
+        <div>
+          <label class="field-label" for="topK">Top trends per niche</label>
+          <select id="topK">
+            <option value="3">3</option>
+            <option value="5" selected>5</option>
+            <option value="7">7</option>
+            <option value="10">10</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="scrapeLimit">Research depth</label>
+          <select id="scrapeLimit">
+            <option value="25" selected>Standard (25)</option>
+            <option value="50">Deep (50)</option>
+            <option value="75">Very Deep (75)</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="generate" class="run-btn">
+        <span id="runBtnText">Run trend research</span>
+      </button>
+    </section>
+
+    <section id="progressBlock" class="progress-block">
+      <div class="field-label">Agent status</div>
+      <div class="steps">
+        <div class="step" id="step-1"><span class="dot">o</span> Collecting top posts per niche</div>
+        <div class="step" id="step-2"><span class="dot">o</span> Filtering real reel records</div>
+        <div class="step" id="step-3"><span class="dot">o</span> Ranking by highest views</div>
+        <div class="step" id="step-4"><span class="dot">o</span> Writing scripts for top trends</div>
+      </div>
+      <div class="progress-rail">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </section>
+
+    <section id="errorBlock" class="error-block"></section>
+
+    <section id="placeholder" class="placeholder">
+      <div class="placeholder-mark">//</div>
+      <div>Add niches and run the agent to generate trend-backed scripts.</div>
+    </section>
+
+    <section id="resultsSection" class="results-section">
+      <div class="meta-row">
+        <div id="metaText" class="meta-text"></div>
+      </div>
+      <div id="statsBar" class="stats-bar"></div>
+      <div class="action-row">
+        <button id="copyAllBtn" class="mini-btn">Copy all</button>
+        <button id="exportMdBtn" class="mini-btn">Export markdown</button>
+      </div>
+      <div id="output" class="output"></div>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
